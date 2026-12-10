@@ -4,21 +4,57 @@ const app = express();
 const User = require('./models/user.js');
 
 app.use(express.json());
+//signup user
 app.post("/signup", async (req, res) => {
-        const user = new User(req.body);
-        //     firstName: "amulya",
-        //     lastName: "vemu  ",
-        //     email: "vemuamulya44@gmail.com",
-        //     password: "amulya123",
-        //     age: 23,
-        //     gender: "female"
-         
+    const user = new User(req.body);
+            
         try{
             await user.save();
             res.send("User created successfully");
         }catch(err){
             res.status(400).send("Error creating user");
         }
+});
+            
+//get user details
+app.get("/user", async (req, res) => {
+    const useremail = req.body.email;
+
+       try{
+        console.log("user email:", useremail);
+         const user = await User.find({ email: useremail });
+         if(!user){  
+             res.status(400).send("User does not exist");
+         }else{
+             res.send(user);
+         }
+    }catch(err){
+        res.status(400).send("Error creating user");
+    }
+  });
+
+//delete user
+app.delete("/user", async (req, res) => {
+    const userId = req.body.userId;
+    try{
+         const user = await User.findOneAndDelete({ _id: userId });  
+         res.send("User deleted successfully");
+    }catch(err){
+        res.status(400).send("Error deleting user");
+    }
+});
+
+//update user details
+app.patch("/user", async (req, res) => {
+    const userId = req.body.userId;
+    const data = req.body;
+    try{
+        const user = await User.findByIdAndUpdate({ _id: userId }, data, { new: true });
+        console.log("Updated user:", user);
+        res.send("User updated successfully");
+    }catch(err){
+        res.status(400).send("Error updating user");
+    }
 });
 
 connectDB().

@@ -1,5 +1,5 @@
 $kind: http-request
-name: http://localhost:5533/signup
+name: http://localhost:5533/signup- user add
 description: ""
 url: http://localhost:5533/signup
 method: POST
