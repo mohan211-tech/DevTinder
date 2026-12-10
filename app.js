@@ -4,14 +4,13 @@ const app = express();
 const User = require('./models/user.js');
 
 app.use(express.json());
-//signup user
 app.post("/signup", async (req, res) => {
     const user = new User(req.body);
-            
         try{
             await user.save();
             res.send("User created successfully");
         }catch(err){
+            console.log(err);
             res.status(400).send("Error creating user");
         }
 });
