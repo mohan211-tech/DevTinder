@@ -1,4 +1,9 @@
 const mongoose = require('mongoose');
+const validator = require('validator');
+const jwt = require('jsonwebtoken');
+const bcrypt = require('bcrypt');
+
+
 const userSchema = new mongoose.Schema
 ({
     firstName: {
@@ -19,6 +24,11 @@ const userSchema = new mongoose.Schema
         unique: true,
         lowercase: true,
         trim: true,
+        validate(value) {
+            if (!validator.isEmail(value)) {
+                throw new Error('Invalid email');
+            }
+        }
     },
     password: {
         type: String,
@@ -30,15 +40,16 @@ const userSchema = new mongoose.Schema
     },
     gender: {
         type: String,
-        validate(value) {
-            if (!['male', 'female', 'other'].includes(value)) {
-                throw new Error('Gender must be either male, female, or other');
-            }
-        }
+        enum : ['male', 'female', 'other'],
     },
     photoUrl: {
         type: String,
-        default: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png"
+        default: "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png",
+        validate(value) {
+            if (!validator.isURL(value)) {
+                throw new Error('Invalid photo URL');
+            }
+        }
     },
     skills: {
         type: [String],
@@ -57,5 +68,19 @@ const userSchema = new mongoose.Schema
         type: Date,
         default: Date.now
     }
- });
+});
+
+userSchema.methods.getJwt = async function () {
+    const user = this;
+    const token = jwt.sign({ userId: user._id }, "Devtender@33&8", { expiresIn: "1h" });
+    return token;
+  };
+userSchema.methods.isvalidPassword = async function (passwordInputByUser) {
+  const user = this;
+  const passwordHash = user.password;
+  const isPasswordvalid = await bcrypt.compare(passwordInputByUser, passwordHash);
+  return isPasswordvalid;
+};
+
 module.exports = mongoose.model('User', userSchema);
+

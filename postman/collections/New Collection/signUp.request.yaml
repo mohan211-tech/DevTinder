@@ -1,0 +1,20 @@
+$kind: http-request
+description: ""
+url: http://localhost:5533/signup
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"firstName\": \"mohan\",\r
+
+    \    \"lastName\": \"bommakanti\",\r
+
+    \    \"emailId\": \"mohan33@gmail.com\",\r
+
+    \    \"password\": \"mohan123\",\r
+
+    \    \"gender\": \"male\"\r
+
+    }"
+order: 3000

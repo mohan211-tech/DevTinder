@@ -1,26 +1,28 @@
 const express = require('express');
 const connectDB= require('./config/database.js');
 const app = express();
-const User = require('./models/user.js');
+const cookieParser = require('cookie-parser'); 
+
+ 
 
 app.use(express.json());
-app.post("/signup", async (req, res) => {
-    const user = new User(req.body);
-        try{
-            await user.save();
-            res.send("User created successfully");
-        }catch(err){
-            console.log(err);
-            res.status(400).send("Error creating user");
-        }
-});
-            
+app.use(cookieParser());
+ 
+const authRouter = require('./Routers/auth.js');
+const profileRouter = require('./Routers/profile.js');
+const requestRouter = require('./Routers/Requests.js');
+
+app.use('/', authRouter);
+app.use('/', profileRouter);
+app.use('/', requestRouter);
+
+ 
 //get user details
 app.get("/user", async (req, res) => {
     const useremail = req.body.email;
 
        try{
-        console.log("user email:", useremail);
+        
          const user = await User.find({ email: useremail });
          if(!user){  
              res.status(400).send("User does not exist");
@@ -48,11 +50,16 @@ app.patch("/user", async (req, res) => {
     const userId = req.body.userId;
     const data = req.body;
     try{
-        const user = await User.findByIdAndUpdate({ _id: userId }, data, { new: true });
+        const ALLOWED_UPDATES = ['userId', 'age', 'gender', 'photoUrl', 'skills', 'about'];
+        const isupdateAllowed = Object.keys(data).every((k) => ALLOWED_UPDATES.includes(k)); 
+        if(!isupdateAllowed){
+            return res.status(400).send("Invalid updates");
+        } 
+        const user = await User.findByIdAndUpdate({ _id: userId }, data, { new: true, runValidators: true });
         console.log("Updated user:", user);
         res.send("User updated successfully");
     }catch(err){
-        res.status(400).send("Error updating user");
+        res.status(400).send(err.message);
     }
 });
 

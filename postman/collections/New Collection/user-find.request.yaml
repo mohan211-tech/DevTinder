@@ -1,4 +1,13 @@
 $kind: http-request
-url: ""
+url: http://localhost:5533/user
 method: GET
-order: 5000
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\":\"siri44@gmail.com\"\r
+
+    \    \r
+
+    }"
+order: 8000

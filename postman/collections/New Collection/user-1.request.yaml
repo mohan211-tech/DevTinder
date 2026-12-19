@@ -1,5 +1,24 @@
 $kind: http-request
 name: user
-url: ""
-method: GET
-order: 3000
+url: http://localhost:5533/user
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"id\":\"6b1be3b117ea8d013782c952\",\r
+
+    \     \"firstName\": \"srinu\",\r
+
+    \    \"lastName\": \"bommakanti  \",\r
+
+    \    \"email\": \"srinu33@gmail.com\",\r
+
+    \    \"password\": \"srinu123\",\r
+
+    \    \"age\": 54,\r
+
+    \    \"gender\": \"male\"\r
+
+    }"
+order: 5000

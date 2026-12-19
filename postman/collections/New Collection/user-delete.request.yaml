@@ -1,4 +1,13 @@
 $kind: http-request
-url: ""
-method: GET
-order: 2000
+url: http://localhost:5533/user
+method: DELETE
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \    \"userId\":\"6b18ee92db4a73ee6eb9f8e7\"\r
+
+    }"
+order: 4000

@@ -1,4 +1,13 @@
 $kind: http-request
-url: ""
-method: GET
-order: 3809
+url: http://localhost:5533/user
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"userId\":\"6b1cd2f0eea224b6d2ef8cba\",\r
+
+    \     \"firstName\":\"venkat\"\r
+
+    }"
+order: 6000
